@@ -1,0 +1,91 @@
+name: Domain mapping setup (one-off, manual)
+
+# WO-C10 (Architect, 2 Dec 2026) Step A: create the Cloud Run domain mapping for
+# nazehori.beyondculture.ai -> the ナゼホリ frontend service (kodomo-ai), then report the exact
+# DNS record the Founder must add at GoDaddy and the certificate's current status. Manual
+# (workflow_dispatch) only — never runs on push/PR, and never touches the live app's traffic or
+# code; `gcloud run domain-mappings create` only registers a mapping + requests a managed TLS
+# cert, it does not deploy anything. Safe to re-run: `describe` on an already-created mapping is
+# a no-op read, and `create` on one that already exists fails harmlessly (caught below).
+on:
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: 'Custom domain to map'
+        required: true
+        default: 'nazehori.beyondculture.ai'
+      service:
+        description: 'Cloud Run service to map it to'
+        required: true
+        default: 'kodomo-ai'
+      region:
+        description: 'Cloud Run region'
+        required: true
+        default: 'asia-northeast1'
+
+jobs:
+  domain-mapping:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT_ID: kodomo-ai
+    steps:
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT_EMAIL }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+
+      - name: Create (or confirm) the domain mapping
+        run: |
+          set +e
+          OUT=$(gcloud run domain-mappings create \
+            --service="${{ inputs.service }}" \
+            --domain="${{ inputs.domain }}" \
+            --region="${{ inputs.region }}" \
+            --platform=managed 2>&1)
+          STATUS=$?
+          echo "$OUT"
+          if [ $STATUS -ne 0 ] && ! echo "$OUT" | grep -qi "already exists\|ALREADY_EXISTS"; then
+            echo "::error::domain-mappings create failed and it is not an 'already exists' case — see output above."
+            exit 1
+          fi
+          echo "(create step done — proceeding to describe the mapping's current state regardless)"
+
+      - name: Describe the mapping — DNS record(s) and certificate status
+        run: |
+          echo "===== Full describe (YAML) ====="
+          gcloud run domain-mappings describe \
+            --domain="${{ inputs.domain }}" \
+            --region="${{ inputs.region }}" \
+            --platform=managed
+
+          echo ""
+          echo "===== DNS record(s) the Founder must add at GoDaddy ====="
+          gcloud run domain-mappings describe \
+            --domain="${{ inputs.domain }}" \
+            --region="${{ inputs.region }}" \
+            --platform=managed \
+            --format="table(status.resourceRecords[].name, status.resourceRecords[].type, status.resourceRecords[].rrdata)"
+
+          echo ""
+          echo "===== Certificate / ready status ====="
+          gcloud run domain-mappings describe \
+            --domain="${{ inputs.domain }}" \
+            --region="${{ inputs.region }}" \
+            --platform=managed \
+            --format="table(status.conditions[].type, status.conditions[].status, status.conditions[].message)"
+
+      - name: List existing domain mappings on this service (context — confirms old mappings untouched)
+        run: |
+          gcloud run domain-mappings list \
+            --region="${{ inputs.region }}" \
+            --platform=managed \
+            --format="table(metadata.name, spec.routeName, status.conditions[0].status)"
