@@ -310,7 +310,7 @@ export function LandingPage() {
           <div className="nz-card nz-faq-card">
             <dt>ログインコードのメールが届きません</dt>
             <dd>
-              ログインコードは no-reply@domo-ai.com から届きます。届かない場合は、迷惑メールフォルダをご確認いただくか、このアドレスからの受信を許可してください。
+              ログインコードは no-reply@beyondculture.ai から届きます。届かない場合は、迷惑メールフォルダをご確認いただくか、このアドレスからの受信を許可してください。
             </dd>
           </div>
           {/* Item A2 (Founder, flip-prep 1 Oct 2026): the final refund policy, replacing the old

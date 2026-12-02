@@ -18,7 +18,7 @@ describe('COPY-01 — moduleActivatedEmail retcons "モジュール1" -> "入門
     expect(msg.subject).toBe('【ナゼホリ】入門コースがご利用いただけるようになりました');
     expect(msg.text).toContain('入門コースがご利用いただけるようになりました。');
     expect(msg.text).toContain('ご購入時のメールアドレスでログインしてください。');
-    expect(msg.text).toContain('info@domo-ai.com');
+    expect(msg.text).toContain('info@beyondculture.ai');
     // COPY-02: past "Module 1" progress is hidden, never deleted — same reassurance as the
     // landing page's own FAQ answer to "以前「モジュール1」を買いました。" (an explicitly allowed
     // use of the retired name, naming past buyers specifically, not the current product).
@@ -42,7 +42,7 @@ describe('COPY-01 §5b — claimYourPurchaseEmail carries the new copy once BEGI
     expect(msg.text).toContain('下のボタンから、ご家族のアカウントとつなげてください。');
     expect(msg.text).toContain('つなげると、入門コースの7つのレッスンがひらきます。');
     expect(msg.text).toContain('このリンクは、ご購入いただいた方専用です。');
-    expect(msg.text).toContain('info@domo-ai.com');
+    expect(msg.text).toContain('info@beyondculture.ai');
     expect(msg.text).toContain('https://example.com/claim/?t=abc');
     expect(msg.text).not.toContain('72時間');
     expect(msg.text).not.toContain('モジュール1');

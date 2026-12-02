@@ -522,6 +522,85 @@ button is normally added — use whichever matches what's actually there:
 
 ---
 
+## Part 2D — Custom domain: nazehori.beyondculture.ai (WO-C10, 2 Dec 2026)
+
+domo-ai.com's registration expired. The Architect decided to move ナゼホリ to
+`nazehori.beyondculture.ai` today rather than wait for renewal; the other two products sharing
+this DNS zone (視点レンズ, つまずきマップ) already moved to `lens.`/`tsumazuki.beyondculture.ai` the
+same night, each in its own GCP project — this repo only ever touches its own mapping. The old
+`domo-ai.com`/`www.domo-ai.com` Cloud Run domain mappings on this service (Part 2C above) are left
+exactly as they are — **not deleted, not repointed** — so they come back by themselves once the
+Founder renews the domain; `CANONICAL_HOST`'s own redirect (step 5/6 below, same mechanism as
+Part 2C) will then 301 a `domo-ai.com` visit to the new canonical host, the same way it already
+301s a `*.run.app` visit today. Same process as Part 2C, same reasoning throughout — only the
+target domain differs.
+
+### 1. Create the domain mapping
+
+```sh
+gcloud run domain-mappings create --service=kodomo-ai --domain=nazehori.beyondculture.ai --region=asia-northeast1
+```
+`beyondculture.ai` is already verified in the Founder's Google account (a different project's
+earlier verification covers the whole apex domain) — step "verify domain ownership" from Part 2C
+should not be needed here; if `gcloud` disagrees, follow that section's own instructions, just for
+this domain. Only the frontend service (`kodomo-ai`) needs a mapping: the backend
+(`kodomo-ai-backend`) and admin (`kodomo-ai-admin`) are each addressed directly by their own
+stable `*.run.app` URL (resolved live at deploy time — `BACKEND_URL`/IAP's own audience), never by
+a custom domain, and that does not change here.
+
+This prints the DNS record Cloud Run needs — **treat that printed output as authoritative**, not
+any record set elsewhere in this doc. As of Part 2C's own session, a subdomain mapping asked for
+one CNAME; expect the same shape here (`nazehori` → `ghs.googlehosted.com.`), but confirm against
+the real command output.
+
+### 2. Founder: add the DNS record at GoDaddy
+
+Add exactly the record the command above printed — almost certainly a single CNAME,
+`nazehori` → `ghs.googlehosted.com.`, TTL as GoDaddy defaults to. **Never edit or delete any of
+the other 39 existing records in this zone** — Shopify email DKIM, the site's own A/AAAA records
+for the apex, MX, SPF, DMARC, the `lens`/`tsumazuki` CNAMEs from tonight's other two moves, none of
+it collides with a new `nazehori` subdomain record, and none of it should be touched regardless.
+
+### 3. Wait for propagation, then verify
+
+```sh
+gcloud run domain-mappings describe --domain=nazehori.beyondculture.ai --region=asia-northeast1 --format='value(status.conditions)'
+# expect a "Ready" condition True once DNS has propagated and Google has issued the managed TLS
+# certificate — minutes to a few hours.
+
+dig +short nazehori.beyondculture.ai CNAME
+curl -s -o /dev/null -w '%{http_code}\n' https://nazehori.beyondculture.ai/   # expect 200
+```
+
+### 4. Only THEN flip the app's own canonical-origin config
+
+Same ordering hazard Part 2C already documents, same fix: the config change (this repo's own
+`.github/workflows/ci.yml` — `deploy-frontend`'s `CANONICAL_HOST` and `deploy-backend`/
+`deploy-admin`'s `CANONICAL_ORIGIN`, both now `nazehori.beyondculture.ai`) must not reach
+production until step 3 above confirms `Ready` — pushed too early, `canonicalRedirect` would
+301 every visitor (including everyone currently on the `*.run.app` URL) to a domain that doesn't
+resolve yet, which is the exact outage this ordering avoids. The PR carrying this change says so
+explicitly and should not be merged until that's confirmed.
+
+### 5. `www` → apex, and the `*.run.app` fallback
+
+No `www.nazehori.beyondculture.ai` mapping was created — nothing in this migration asked for one,
+and the original `www.domo-ai.com` mapping already demonstrates the pattern if it's ever needed.
+The `*.run.app` URL keeps resolving and redirecting to the new canonical host, same trade-off
+Part 2C's own step 6 already describes.
+
+### 6. Postmark (Step B) — must complete before relying on email
+
+Separately from the domain mapping above: `beyondculture.ai` must be added and verified as a
+sender domain in Postmark (DKIM + Return-Path records, given to the Founder to add at GoDaddy —
+same "do not touch the other 39 records" rule as step 2) before `EMAIL_FROM`/`EMAIL_REPLY_TO` in
+`ci.yml` are allowed to actually go live pointing at `no-reply@beyondculture.ai`/
+`info@beyondculture.ai` — sending from an unverified domain fails or lands in spam, and this is
+exactly the login-code email the whole product depends on. Do not promote the code PR's deploy
+until this is confirmed, even if the domain mapping above is already `Ready`.
+
+---
+
 ## Part 3 — Shopify: webhooks, purchase-intent variant, real order test
 
 AD-14/AD-16 replaced the original unlock-code design's Shopify Flow / metafield / custom-email

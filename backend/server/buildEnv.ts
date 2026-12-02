@@ -24,7 +24,7 @@ function assertNotPlaceholder(name: string, value: string): void {
 function buildEmailSender(): EmailSender {
   if (process.env.EMAIL_API_KEY && process.env.EMAIL_FROM) {
     // EMAIL_FROM_NAME/EMAIL_REPLY_TO are both optional (e.g. display name 「ナゼホリ」, reply-to
-    // info@domo-ai.com) — PostmarkEmailSender falls back to a bare `From` address and no
+    // info@beyondculture.ai) — PostmarkEmailSender falls back to a bare `From` address and no
     // `ReplyTo` field when either is unset, unchanged from before these existed.
     return new PostmarkEmailSender(
       process.env.EMAIL_API_KEY,

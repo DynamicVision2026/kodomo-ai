@@ -95,7 +95,7 @@ describe('NewLandingPage (COPY-01)', () => {
     const refundDt = Array.from(dts).find((dt) => dt.textContent?.includes('返金はできますか？'));
     const refundDd = refundDt?.nextElementSibling;
     const rawText = refundDd?.textContent ?? '';
-    expect(rawText).toContain('かかわらず、\u00A0info@domo-ai.com');
+    expect(rawText).toContain('かかわらず、\u00A0info@beyondculture.ai');
   });
 
   it('the price section shows the ¥4,980 amount and household-licence facts', () => {

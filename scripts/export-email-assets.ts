@@ -3,7 +3,7 @@
  * hatena_question.svg to PNG (2x)." Vite's own `public/` convention copies this verbatim into
  * every future `dist/` build (same convention scripts/build-home-kit.ts's own header comment
  * documents) — backend/server/frontendIndex.ts then serves `dist/` as-is, so the committed file
- * this script writes is what ships at `https://domo-ai.com/email/hatena_question@2x.png` with no
+ * this script writes is what ships at `https://nazehori.beyondculture.ai/email/hatena_question@2x.png` with no
  * further build step. Re-run this script whenever the source SVG changes; `npm run build` alone
  * will not regenerate it.
  *

@@ -18,6 +18,10 @@ const KNOWN_VERSIONS: Record<string, string> = {
   // Founder decision (1 Oct 2026): text C v3 — "no further legal round before launch", consent
   // tied to verification, explicit no-marketing line, version named in the consent record itself.
   'v3-2026-10-01': '3c0543611a655d2fe2a598ec43bfdb1ab2010f73a8ee8f0a9dc3e611974b6ca2',
+  // WO-C10 (Architect, 2 Dec 2026): domo-ai.com expired — CONSENT_CONTACT_EMAIL changed from
+  // info@domo-ai.com to info@beyondculture.ai. The only change from v3; same addendum pattern as
+  // v2 -> v2b.
+  'v3b-2026-12-02': 'd3ccfb540fbcbd6a803ca9ffa7f0fed739c3787d04451ca117d667fdac6ee418',
 };
 
 function hashOfCurrentText(): string {
@@ -50,7 +54,7 @@ describe('consent text C is pinned to its version', () => {
     );
     expect(CONSENT_NO_MARKETING_NOTE).toBe('・この同意にもとづいて、広告・宣伝のメールをお送りすることはありません。');
     expect(CONSENT_DECLINE_NOTE + CONSENT_CONTACT_EMAIL).toBe(
-      '・同意されない場合は、確認コードをお送りできないため、ログインできません。その場合のお問い合わせ先：info@domo-ai.com',
+      '・同意されない場合は、確認コードをお送りできないため、ログインできません。その場合のお問い合わせ先：info@beyondculture.ai',
     );
   });
 });

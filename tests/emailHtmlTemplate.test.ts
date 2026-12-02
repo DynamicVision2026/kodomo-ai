@@ -21,7 +21,7 @@ describe('email-redesign — HTML bodies', () => {
     expect(html).not.toContain('width="1" height="1"');
     expect(html).not.toMatch(/var\(--/);
     expect(html).toContain('prefers-color-scheme: dark');
-    expect(html).toContain('info@domo-ai.com');
+    expect(html).toContain('info@beyondculture.ai');
     expect(html).toContain('https://domo-ai.com/legal/privacy/');
     // text (the pinned plain-text fallback) is untouched by the html addition.
     expect(msg.text).toBe('ログインコードは 123456 です。10分間有効です。\n\nこのメールに心当たりがない場合は、何も操作せずそのまま破棄してください。');

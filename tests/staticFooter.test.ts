@@ -44,7 +44,7 @@ describe('WO-C7 item 2: every customer-facing page has the legal footer as plain
       expect(footerIndex).toBeLessThan(scriptIndex === -1 ? Infinity : html.length);
       expect(html).toContain('href="/legal/tokushoho/"');
       expect(html).toContain('href="/legal/privacy/"');
-      expect(html).toContain('href="mailto:info@domo-ai.com"');
+      expect(html).toContain('href="mailto:info@beyondculture.ai"');
       expect(html).toContain('href="https://beyondculture.ai"');
       // "plain HTML, not only after JS" — the footer markup itself must not live inside the
       // <script> tag's own source, only as sibling static markup.

@@ -25,14 +25,15 @@ export interface Env {
    *  This allowlist is the backend's own remaining defense: `passesCsrfCheck` verifies a
    *  state-changing request's `Origin` header (when present) is one of these — the same
    *  necessity as before, just never emitted as a CORS response header, since nothing depends on
-   *  reading it cross-origin any more. One entry today (the canonical frontend origin,
-   *  `https://kodomo-ai-421702481956.asia-northeast1.run.app`), a second (`https://domo-ai.com`)
-   *  once the custom domain is live — no wildcard, ever. */
+   *  reading it cross-origin any more. One entry always present (the `*.run.app` fallback
+   *  origin, `https://kodomo-ai-421702481956.asia-northeast1.run.app`), a second for whichever
+   *  custom domain is canonical today (WO-C10, 2 Dec 2026: `https://nazehori.beyondculture.ai`,
+   *  superseding `https://domo-ai.com`) — no wildcard, ever. */
   APP_ORIGINS?: string[];
   /** Architect decision: the ONE canonical origin every emailed/redirect link is built from
    *  (welcome/module-activated email, claim email, /login's own default return, and the account
-   *  page's own redirects) — `https://kodomo-ai-421702481956.asia-northeast1.run.app` today,
-   *  `https://domo-ai.com` once that migration happens. Distinct from `APP_ORIGINS` (a CSRF
+   *  page's own redirects) — WO-C10 (2 Dec 2026): `https://nazehori.beyondculture.ai`,
+   *  superseding `https://domo-ai.com`. Distinct from `APP_ORIGINS` (a CSRF
    *  allowlist, which may legitimately carry more than one origin during a domain migration)
    *  even though they hold the same value today — a link must always point at the ONE canonical
    *  place, never at whichever alias happened to receive the request. */
