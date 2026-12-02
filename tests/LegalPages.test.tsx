@@ -96,7 +96,7 @@ describe('TokushohoPage', () => {
       );
       expect(text).toContain('ログイン時の同意をいただけないためにご利用になれない場合で'.replace(/\s+/g, ''));
       expect(text).toContain('返金をご希望の場合は'.replace(/\s+/g, ''));
-      expect(text).toContain('info@domo-ai.com');
+      expect(text).toContain('info@beyondculture.ai');
     });
   });
 });

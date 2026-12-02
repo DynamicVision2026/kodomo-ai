@@ -19,10 +19,13 @@
 import { loginCodeEmail, moduleActivatedEmail, claimYourPurchaseEmail } from '../backend/src/email.js';
 import { PostmarkEmailSender } from '../backend/server/postmarkEmail.js';
 
-const APP_BASE_URL = 'https://domo-ai.com';
-const EMAIL_FROM = 'no-reply@domo-ai.com';
+// WO-C10 (Architect, 2 Dec 2026): domo-ai.com expired, moved to nazehori.beyondculture.ai. Only
+// run this once Postmark Step B confirms beyondculture.ai's DKIM/Return-Path are verified —
+// before that, a real send from EMAIL_FROM below will fail/land in spam.
+const APP_BASE_URL = 'https://nazehori.beyondculture.ai';
+const EMAIL_FROM = 'no-reply@beyondculture.ai';
 const EMAIL_FROM_NAME = 'ナゼホリ';
-const EMAIL_REPLY_TO = 'info@domo-ai.com';
+const EMAIL_REPLY_TO = 'info@beyondculture.ai';
 
 function randomPreviewCode(): string {
   return String(Math.floor(100000 + Math.random() * 900000));

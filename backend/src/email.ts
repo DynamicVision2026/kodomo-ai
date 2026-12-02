@@ -118,7 +118,7 @@ ${bodyHtml}
 </div>
 </td></tr>
 <tr><td style="padding:24px 24px 0;text-align:center;">
-<p class="nz-email-muted" style="margin:0 0 6px;color:#5E6180;font-size:12px;font-family:${EMAIL_FONT_STACK};">info@domo-ai.com</p>
+<p class="nz-email-muted" style="margin:0 0 6px;color:#5E6180;font-size:12px;font-family:${EMAIL_FONT_STACK};">info@beyondculture.ai</p>
 <p class="nz-email-muted" style="margin:0;color:#5E6180;font-size:12px;font-family:${EMAIL_FONT_STACK};"><a href="${privacyUrl}" style="color:#5E6180;">プライバシーポリシー</a></p>
 </td></tr>
 </table>
@@ -129,8 +129,8 @@ ${bodyHtml}
 }
 
 /** AD-13 §4: "the code is in the subject so it shows on a phone's lock screen." `appBaseUrl`
- *  (e.g. `https://domo-ai.com`, no trailing slash — see backend/src/links.ts's `appBaseUrl`) is
- *  optional only so every existing call site that doesn't pass one keeps working: when omitted,
+ *  (e.g. `https://nazehori.beyondculture.ai`, no trailing slash — see backend/src/links.ts's own
+ *  `appBaseUrl`) is optional only so every existing call site that doesn't pass one keeps working: when omitted,
  *  the HTML body's image/privacy links fall back to same-origin-relative paths instead of a
  *  broken absolute URL. */
 export function loginCodeEmail(to: string, code: string, appBaseUrl = ''): EmailMessage {
@@ -169,7 +169,7 @@ export function moduleActivatedEmail(to: string, loginUrl: string, beginnerLaunc
       `<p style="margin:0 0 4px;">入門コースがご利用いただけるようになりました。<br>以下のボタンからナゼホリを開き、ご購入時のメールアドレスでログインしてください。</p>` +
       emailButtonHtml(loginUrl, '学習を始める') +
       `<p style="margin:16px 0 0;font-size:13px;color:#5E6180;">以前「モジュール1」をご利用の方へ：これまでのカードのレッスンは、新しいコース構成では表示されませんが、これまでの記録は、保存されています。</p>` +
-      `<p style="margin:16px 0 0;font-size:13px;color:#5E6180;">ご不明な点は、info@domo-ai.com までお問い合わせください。</p>`;
+      `<p style="margin:16px 0 0;font-size:13px;color:#5E6180;">ご不明な点は、info@beyondculture.ai までお問い合わせください。</p>`;
     return {
       to,
       subject: '【ナゼホリ】入門コースがご利用いただけるようになりました',
@@ -179,7 +179,7 @@ export function moduleActivatedEmail(to: string, loginUrl: string, beginnerLaunc
         `以下のリンクからナゼホリを開き、ご購入時のメールアドレスでログインしてください。\n\n` +
         `${loginUrl}\n\n` +
         `以前「モジュール1」をご利用の方へ：これまでのカードのレッスンは、新しいコース構成では表示されませんが、これまでの記録は、保存されています。\n\n` +
-        `ご不明な点は、info@domo-ai.com までお問い合わせください。`,
+        `ご不明な点は、info@beyondculture.ai までお問い合わせください。`,
       html: renderEmailHtml(emailOrigin(loginUrl), bodyHtml),
     };
   }
@@ -208,7 +208,7 @@ export function claimYourPurchaseEmail(to: string, orderName: string, claimUrl: 
       `<p style="margin:0 0 16px;">ナゼホリ入門コースをご購入いただき、ありがとうございます。</p>` +
       `<p style="margin:0 0 4px;">下のボタンから、ご家族のアカウントとつなげてください。<br>つなげると、入門コースの7つのレッスンがひらきます。</p>` +
       emailButtonHtml(claimUrl, '入門コースをひらく') +
-      `<p style="margin:16px 0 0;font-size:13px;color:#5E6180;">このリンクは、ご購入いただいた方専用です。<br>ご不明な点は、info@domo-ai.com までお問い合わせください。</p>` +
+      `<p style="margin:16px 0 0;font-size:13px;color:#5E6180;">このリンクは、ご購入いただいた方専用です。<br>ご不明な点は、info@beyondculture.ai までお問い合わせください。</p>` +
       `<p style="margin:16px 0 0;font-size:13px;color:#5E6180;">ナゼホリ（Beyond Culture 獨歩文化株式会社）</p>`;
     return {
       to,
@@ -219,7 +219,7 @@ export function claimYourPurchaseEmail(to: string, orderName: string, claimUrl: 
         `つなげると、入門コースの7つのレッスンがひらきます。\n\n` +
         `［入門コースをひらく］\n${claimUrl}\n\n` +
         `このリンクは、ご購入いただいた方専用です。\n` +
-        `ご不明な点は、info@domo-ai.com までお問い合わせください。\n\n` +
+        `ご不明な点は、info@beyondculture.ai までお問い合わせください。\n\n` +
         `ナゼホリ（Beyond Culture 獨歩文化株式会社）`,
       html: renderEmailHtml(emailOrigin(claimUrl), bodyHtml),
     };

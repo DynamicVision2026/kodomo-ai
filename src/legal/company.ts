@@ -13,10 +13,10 @@ export const COMPANY = {
   representativeName: '傅豊国',
   address: '〒143-0023 東京都大田区山王2丁目5番13号 大森北口ビル5F 5-72',
   corporateNumber: '6011701025709',
-  // Post-launch-check (Founder, iPhone test): every ナゼホリ contact/support address is
-  // info@domo-ai.com — soul-id.jp is the operating company's own separate site/brand, never
-  // shown to a ナゼホリ parent as where to write for help.
-  email: 'info@domo-ai.com',
+  // WO-C10 (Architect, 2 Dec 2026): domo-ai.com expired — every ナゼホリ contact/support address
+  // is now info@beyondculture.ai (forwards to the Founder). soul-id.jp is the operating
+  // company's own separate site/brand, never shown to a ナゼホリ parent as where to write for help.
+  email: 'info@beyondculture.ai',
   // WO-C7 item 3 (Founder, 3 Oct 2026): the corporate site moved from soul-id.jp to this domain —
   // the 特商法 page's own 販売業者 row names it directly.
   corporateSiteUrl: 'https://beyondculture.ai',

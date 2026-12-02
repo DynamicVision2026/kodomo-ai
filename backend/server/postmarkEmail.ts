@@ -3,9 +3,9 @@ import type { EmailMessage, EmailSender } from '../src/email.js';
 /**
  * AD-13 §4: Postmark, transactional-only, tracking off. `EMAIL_API_KEY` is the server token
  * (Secret Manager); `from` must be an address on the dedicated sending subdomain (e.g.
- * no-reply@domo-ai.com) with SPF/DKIM/DMARC aligned there — neither of those DNS/account steps is
- * something this code can do; see the launch blockers list. `fromName` and `replyTo` are both
- * optional (e.g. display name 「ナゼホリ」, reply-to info@domo-ai.com) — Postmark's own `From`
+ * no-reply@beyondculture.ai) with SPF/DKIM/DMARC aligned there — neither of those DNS/account
+ * steps is something this code can do; see the launch blockers list. `fromName` and `replyTo` are
+ * both optional (e.g. display name 「ナゼホリ」, reply-to info@beyondculture.ai) — Postmark's own `From`
  * field accepts the `"Name" <email>` form directly, and a bare `from` still works unchanged when
  * no display name is configured.
  */

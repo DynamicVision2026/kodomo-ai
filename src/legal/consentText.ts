@@ -58,7 +58,7 @@ export const CONSENT_CONTACT_EMAIL = COMPANY.email;
  */
 export const CONSENT_DECLINE_REFUND_NOTE =
   '同意いただけない場合は、ログインできないため、ご利用いただけません。その場合で、まだご利用を始めていないときは、' +
-  'ご購入からの日数にかかわらず、info@domo-ai.com までご連絡いただければ全額返金いたします。';
+  'ご購入からの日数にかかわらず、info@beyondculture.ai までご連絡いただければ全額返金いたします。';
 
 export const NOTICE_D_LEAD =
   'ナゼホリのご利用には、保護者の方のメールアドレスでのログインが必要です。ログインの際、確認コードのメールを米国のメール配信事業者（Postmark）を通じてお送りすることへの同意をお願いしています。' +
@@ -84,10 +84,10 @@ export const NOTICE_D_PRIVACY_PREFIX = 'くわしくは、';
  * Lessons 2-7 before that product shape is actually what they can buy.
  */
 export const FAQ_REFUND_BULLETS: readonly string[] = [
-  'ご購入から10日以内で、入門コースのレッスンをまだ始めていない場合は、info@domo-ai.com までご連絡いただければ返金いたします。' +
+  'ご購入から10日以内で、入門コースのレッスンをまだ始めていない場合は、info@beyondculture.ai までご連絡いただければ返金いたします。' +
     'プレイグラウンドを使ったことや、ログインしたことは「始めた」に含みません。',
   'ログイン時の同意をいただけないためにご利用になれない場合は、ご利用を始める前であれば、ご購入からの日数にかかわらず、' +
-    'info@domo-ai.com までご連絡いただければ全額返金いたします。',
+    'info@beyondculture.ai までご連絡いただければ全額返金いたします。',
 ];
 
 /**
@@ -104,11 +104,11 @@ export const COPY02_REFUND_WINDOW_HOURS = 72;
 
 // Founder, 3 Oct 2026 (cosmetic): a non-breaking space (U+00A0) right before the email address,
 // not a plain space — CJK/Latin mixed text otherwise lets the browser break the line exactly at
-// that boundary, dropping "info@domo-ai.com" onto its own line and making the sentence read as
+// that boundary, dropping "info@beyondculture.ai" onto its own line and making the sentence read as
 // broken. Same fix applied everywhere this address appears in COPY-02's own refund text below.
 const COPY02_REFUND_CONDITION_SENTENCE =
   `ご購入日時から${COPY02_REFUND_WINDOW_HOURS}時間以内で、かつ、ご購入後に有料レッスン（レッスン2〜7）を一度も開いていない場合に限り、 ` +
-  'info@domo-ai.com までご連絡いただければ、購入代金を返金いたします。';
+  'info@beyondculture.ai までご連絡いただければ、購入代金を返金いたします。';
 const COPY02_LESSON1_EXCLUDED_SENTENCE =
   '無料のレッスン1のご利用は、有料コンテンツの利用には含まれません。';
 // WO-C7 item 3 (Founder, 3 Oct 2026, v3): adds the parenthetical — a child opening a paid lesson
@@ -136,7 +136,7 @@ export const COPY02_REFUND_FULL_TEXT =
  *  返品・キャンセル section, both already flag-gated at their call sites. */
 export const COPY02_CONSENT_DECLINE_REFUND_NOTE =
   'ログイン時の同意をいただけないためにご利用になれない場合は、有料コンテンツの利用開始前であれば、ご購入からの日数にかかわらず、 ' +
-  'info@domo-ai.com までご連絡いただければ全額返金いたします。';
+  'info@beyondculture.ai までご連絡いただければ全額返金いたします。';
 
 export const COPY02_FAQ_REFUND_BULLETS: readonly [string, string] = [COPY02_REFUND_FULL_TEXT, COPY02_CONSENT_DECLINE_REFUND_NOTE];
 
@@ -173,4 +173,4 @@ export const COPY02_TOKUSHOHO_REFUND_SECTION =
   `またはご購入日時から${COPY02_REFUND_WINDOW_HOURS}時間を経過した場合は、上の2つ目の場合を除き、原則として返金対象外となります。` +
   COPY02_PAID_USE_DEFINITION_SENTENCE +
   COPY02_EXCEPTIONAL_CASES_SENTENCE +
-  '返金をご希望の場合は、 info@domo-ai.com までご連絡ください。内容を確認のうえ、ご購入時の決済方法で返金いたします。';
+  '返金をご希望の場合は、 info@beyondculture.ai までご連絡ください。内容を確認のうえ、ご購入時の決済方法で返金いたします。';
